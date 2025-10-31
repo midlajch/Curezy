@@ -1,11 +1,12 @@
 import React from 'react';
-import Layout from '../../../Components/layouts'; // Adjust path if needed
+import Layout from '../../../Components/layouts'; 
 import Link from 'next/link';
 import Footer from '../../../Components/footer';
+
 const ContactPage = () => {
   return (
-    <Layout>
-      <section className="py-8">
+    <section className="py-8 bg-[#0C0A1F]">
+      <Layout>
         <h1 className="text-2xl font-semibold mb-6">CONTACT US</h1>
 
         <div className="md:flex md:gap-8">
@@ -37,9 +38,10 @@ const ContactPage = () => {
             </div>
           </div>
         </div>
-      </section>
+      </Layout>
+
       <Footer />
-    </Layout>
+    </section>
   );
 };
 

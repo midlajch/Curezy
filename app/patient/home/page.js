@@ -4,8 +4,9 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 
 export default function PatientHome() {
-  const [patientName, setPatientName] = useState(null); // Start with null until the name is fetched
+  const [patientName, setPatientName] = useState(null); 
   const router = useRouter();
+  const [profileImage, setProfileImage] = useState(null);
 
   useEffect(() => {
     const timeout = setTimeout(() => {
@@ -19,7 +20,7 @@ export default function PatientHome() {
       const { id } = JSON.parse(patientData);
   
       // Fetch patient profile
-      const fetchData = async () => {
+      const fetchData = async () => { 
         try {
           const res = await fetch(`/api/patient/profile?patient_id=${id}`);
           if (!res.ok) throw new Error("Invalid response");
@@ -27,17 +28,19 @@ export default function PatientHome() {
           console.log("Fetched patient data:", data); // Add log to check the response
           setPatientName(data.fullName || "Patient");
           console.log(data.fullName);
+          setProfileImage(`/PatImage/${data.profileImage}`);
         } catch (error) {
           console.error("Error fetching patient data:", error);
-          router.push('/logout'); // logout if fetch fails
+          router.push('/'); // logout if fetch fails
         }
       };
   
       fetchData();
-    }, 100); // slight delay to ensure localStorage is ready
+    }, 100); 
   
     return () => clearTimeout(timeout);
   }, [router]);
+
   
   // Wait until the patient name is fetched before rendering the greeting
   const greeting = patientName ? `Heyy ${patientName}` : "Heyy Patient..";
@@ -59,12 +62,12 @@ export default function PatientHome() {
         </ul>
         <div className="relative group">
           <Link href="/patient/profile">
-            <img src="/images/person1.png" className="w-8 h-8 rounded-full cursor-pointer" alt="Profile" />
+            <img src={profileImage} className="w-8 h-8 rounded-full cursor-pointer" alt="Profile" />
           </Link>
           <div className="absolute hidden group-hover:block right-0 mt-1 bg-white text-black rounded shadow-lg">
             <Link href="/patient/profile" className="block px-4 py-2 hover:bg-gray-200">My Profile</Link>
             <Link href="/patient/my_appointment" className="block px-4 py-2 hover:bg-gray-200">Appointments</Link>
-            <Link href="/logout" className="block px-4 py-2 hover:bg-gray-200">Logout</Link>
+            <Link href="/" className="block px-4 py-2 hover:bg-gray-200">Logout</Link>
           </div>
         </div>
       </nav>
@@ -86,7 +89,7 @@ export default function PatientHome() {
       {/* Specialties */}
       <section className="text-center py-10 md:mx-auto md:max-w-5xl lg:max-w-6xl px-6"> {/* Added max-width and centering */}
         <h3 className="text-xl font-semibold mb-4">Find by Speciality</h3>
-        <p className="text-gray-400 mb-8">Browse through various departments and book with trusted experts</p>
+        <br></br>
         <div className="flex justify-center flex-wrap gap-6">
           {[
             { name: "General Physician", icon: "General_physician_icon.svg" },

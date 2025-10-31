@@ -27,7 +27,7 @@ export default function Home() {
       <Navbar />
 
       {/* Hero Section with Integrated Stats */}
-      <section className="py-16 md:py-20 bg-[#0A043C]">
+      <section id='hero' className="py-16 md:py-20 bg-[#0A043C]">
         <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center justify-between">
           {/* Left Side - Text Content */}
           <div className="max-w-xl mb-12 md:mb-0 md:mr-16 lg:mr-24 text-center md:text-left">
@@ -69,7 +69,7 @@ export default function Home() {
         </div>
 
         {/* Stats Section with Icons */}
-        <div className="max-w-7xl mx-auto mt-8 bg-[#C7D2FE]/70 rounded-lg py-8 px-6 md:px-12 border-b border-white/20">
+        <div  className="max-w-7xl mx-auto mt-8 bg-white rounded-lg py-8 px-6 md:px-12 border-b border-white">
           <div className="flex md:flex-row justify-around items-center text-center">
             <div className="flex items-center gap-4">
               <Image src='/images/doctor-icon.png' alt="Doctors Icon" width={30} height={30} />
@@ -97,7 +97,8 @@ export default function Home() {
       </section>
 
       {/* Services Section */}
-      <motion.section
+      <motion.section 
+      id='services'
         variants={servicesVariants}
         initial="hidden"
         whileInView="visible"
@@ -154,7 +155,7 @@ export default function Home() {
       </motion.section>
 
       {/* About Us Section */}
-      <section className="py-16 px-6 md:px-12 bg-[#0A043C] text-white text-center">
+      <section id='about' className="py-16 px-6 md:px-12 bg-[#0A043C] text-white text-center">
         <h2 className="text-3xl font-semibold mb-12">About Us</h2>
         <div className="mb-8">
           <h3 className="text-xl font-bold mb-2">Who We Are?</h3>
@@ -178,13 +179,12 @@ export default function Home() {
       </section>
 
       {/* Contact Section */}
-      <section className="bg-gradient-to-b from-[#0A043C] to-[#020024] py-16 px-6 md:px-12 text-white text-center">
+      <section id='contact'className="bg-gradient-to-b from-[#0A043C] to-[#020024] py-16 px-6 md:px-12 text-white text-center">
         <h2 className="text-3xl font-semibold mb-8">Contact Us</h2>
         <div className="text-sm text-gray-300 space-y-3">
           <p>📧 Email: support@curezy.com</p>
-          <p>📞 Phone: +1 (925)-555-8600</p>
-          <p>📍 Address: 2448 Webster Avenue, Suite 800, New York, NY 10001, USA</p>
-          <p>🕒 Working hours: Mon – Fri, 9 AM – 6 PM</p>
+          <p>📞 Phone: +91 6544781566</p>
+          <p>📍 Address:Rk Layout Tippenahalli / Bangalore / Karnataka</p>
           <p className="pt-6 text-white">Follow us:
             <span className="text-blue-300 px-2">Facebook</span>|
             <span className="text-blue-300 px-2">Twitter</span>|

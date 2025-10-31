@@ -41,15 +41,15 @@ CREATE TABLE doctor (
     profileImage VARCHAR(512),      -- Store file path or URL
     createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
 CREATE TABLE appointments (
   id INT AUTO_INCREMENT PRIMARY KEY,  -- Unique ID for the appointment
   doctor_id INT NOT NULL,             -- Foreign Key linking to the doctor table
   patient_id INT NOT NULL,            -- Foreign Key linking to the patient table
   appointment_date VARCHAR(255) NOT NULL, -- Date and time for the appointment
-  status ENUM('pending', 'completed', 'cancelled') DEFAULT 'pending',  -- Status of the appointment
+  status ENUM('pending', 'confirmed', 'cancelled', 'completed') DEFAULT 'pending',  -- Status of the appointment
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,  -- Timestamp when the appointment was created
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP, -- Timestamp for last update
-  
   FOREIGN KEY (doctor_id) REFERENCES doctor(id),  -- Link doctor ID from the doctors table
   FOREIGN KEY (patient_id) REFERENCES patient(id)  -- Link patient ID from the patients table
 );
@@ -60,3 +60,13 @@ CREATE TABLE timings (
   daysAvailable VARCHAR(255),
   timeAvailable VARCHAR(255),
 );
+
+CREATE TABLE feedback (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  appointment_id INT NOT NULL, 
+  doctor_id INT NOT NULL,
+  patientName VARCHAR(255),
+  feedback TEXT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+

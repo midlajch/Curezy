@@ -1,9 +1,7 @@
 'use client';
 
-import Link from 'next/link';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-
 
 export default function RegisterPage() {
   const [profileImage, setProfileImage] = useState(null);
@@ -33,7 +31,7 @@ export default function RegisterPage() {
     if (file) {
       const reader = new FileReader();
       reader.onloadend = () => {
-        setProfileImage(reader.result);  // Store base64 string for image preview
+        setProfileImage(reader.result);
       };
       reader.readAsDataURL(file);
     }
@@ -50,39 +48,18 @@ export default function RegisterPage() {
     setMessage('');
 
     try {
-      // Send the image as a base64 string and the rest of the form data
       const res = await fetch('/api/patient/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...formData, profileImage }),  // Include profile image as base64
+        body: JSON.stringify({ ...formData, profileImage }),
       });
 
+      const data = await res.json();
       if (res.ok) {
         setMessage('Registration successful!');
-        setFormData({
-          fullName: '',
-          email: '',
-          phone: '',
-          password: '',
-          age: '',
-          gender: '',
-          emergencyContactName: '',
-          emergencyContactPhone: '',
-          insuranceProvider: '',
-          insurancePolicyNumber: '',
-          allergies: '',
-          medications: '',
-          bloodGroup: '',
-          country: '',
-        });
-        setProfileImage(null);
-        setTimeout(() => {
-          router.push('../patientlogin'); 
-        }, 1500); 
-        
+        setTimeout(() => router.push('../patientlogin'), 1500);
       } else {
-        const errorData = await res.json();
-        setMessage(errorData.error || 'Registration failed');
+        setMessage(data.error || 'Registration failed');
       }
     } catch (error) {
       console.error('Submit error:', error);
@@ -94,49 +71,36 @@ export default function RegisterPage() {
 
   return (
     <main className="min-h-screen flex bg-[#111827] text-white">
+      {/* Left Side - Form */}
       <div className="w-full md:w-2/3 lg:w-1/2 p-8 md:p-16">
         <h1 className="text-4xl font-bold mb-6 mt-[-10px]">
           <span className="text-blue-300">C</span>
           <span className="text-white">urezy</span>
         </h1>
 
-        <div className="flex items-start md:justify-between mb-6">
-          <div>
-            <h2 className="text-2xl font-semibold mb-1">Welcome <span className="text-yellow-400 text-2xl">👋</span></h2>
-            <p className="text-gray-400 text-sm">Let us know more about yourself</p>
-          </div>
-        </div>
-
         <form className="space-y-6" onSubmit={handleSubmit}>
-          {/* Profile Image Upload */}
-          <div className="relative w-24 h-24 rounded-md overflow-hidden bg-[#374151] flex items-center justify-center mt-3 md:mt-0">
+          <div className="relative w-24 h-24 rounded-md overflow-hidden bg-[#374151]">
             {profileImage ? (
-              <img src={profileImage} alt="Profile Preview" className="w-full h-full object-cover" />
+              <img src={profileImage} alt="Preview" className="w-full h-full object-cover" />
             ) : (
-              <svg className="w-8 h-8 text-gray-500" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor">
-                <path strokeLinecap="round" d="M17.982 18.725A7.488..." />
-              </svg>
+              <div className="w-full h-full flex items-center justify-center text-sm text-gray-400">Upload</div>
             )}
-            <label htmlFor="profile-image-upload" className="absolute inset-0 flex items-center justify-center cursor-pointer bg-black bg-opacity-20 hover:bg-opacity-40 transition-opacity duration-200">
-              <span className="text-white">Upload</span>
-            </label>
-            <input type="file" id="profile-image-upload" className="hidden" accept="image/*" onChange={handleImageChange} />
+            <input type="file" accept="image/*" onChange={handleImageChange} className="absolute inset-0 opacity-0 cursor-pointer" />
           </div>
 
-          {/* Inputs */}
-          <input type="text" name="fullName" placeholder="Full name" className="w-full bg-[#1f2937] border border-[#374151] rounded-md px-4 py-2 text-white placeholder-gray-400" value={formData.fullName} onChange={handleChange} />
+          <input type="text" name="fullName" placeholder="Full name" value={formData.fullName} onChange={handleChange} className="w-full bg-[#1f2937] p-2 rounded-md" />
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <input type="email" name="email" placeholder="Email" className="w-full bg-[#1f2937] border border-[#374151] rounded-md px-4 py-2 text-white placeholder-gray-400" value={formData.email} onChange={handleChange} />
-            <input type="tel" name="phone" placeholder="Phone" className="w-full bg-[#1f2937] border border-[#374151] rounded-md px-4 py-2 text-white placeholder-gray-400" value={formData.phone} onChange={handleChange} />
+            <input type="email" name="email" placeholder="Email" value={formData.email} onChange={handleChange} className="bg-[#1f2937] p-2 rounded-md" />
+            <input type="tel" name="phone" placeholder="Phone" value={formData.phone} onChange={handleChange} className="bg-[#1f2937] p-2 rounded-md" />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <input type="password" name="password" placeholder="Password" className="w-full bg-[#1f2937] border border-[#374151] rounded-md px-4 py-2 text-white placeholder-gray-400" value={formData.password} onChange={handleChange} />
-            <input type="number" name="age" className="w-full bg-[#1f2937] border border-[#374151] rounded-md px-4 py-2 text-white" value={formData.age} onChange={handleChange} />
+            <input type="password" name="password" placeholder="Password" value={formData.password} onChange={handleChange} className="bg-[#1f2937] p-2 rounded-md" />
+            <input type="number" name="age" placeholder="Age" value={formData.age} onChange={handleChange} className="bg-[#1f2937] p-2 rounded-md" />
           </div>
 
-          <select name="gender" className="w-full bg-[#1f2937] border border-[#374151] rounded-md px-4 py-2 text-white" value={formData.gender} onChange={handleChange}>
+          <select name="gender" value={formData.gender} onChange={handleChange} className="w-full bg-[#1f2937] p-2 rounded-md">
             <option value="">Select gender</option>
             <option value="male">Male</option>
             <option value="female">Female</option>
@@ -144,19 +108,16 @@ export default function RegisterPage() {
           </select>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <input type="text" name="emergencyContactName" placeholder="Emergency contact name" className="w-full bg-[#1f2937] border border-[#374151] rounded-md px-4 py-2 text-white placeholder-gray-400" value={formData.emergencyContactName} onChange={handleChange} />
-            <input type="tel" name="emergencyContactPhone" placeholder="Emergency contact phone" className="w-full bg-[#1f2937] border border-[#374151] rounded-md px-4 py-2 text-white placeholder-gray-400" value={formData.emergencyContactPhone} onChange={handleChange} />
+            <input type="text" name="emergencyContactName" placeholder="Emergency contact name" value={formData.emergencyContactName} onChange={handleChange} className="bg-[#1f2937] p-2 rounded-md" />
+            <input type="tel" name="emergencyContactPhone" placeholder="Emergency contact phone" value={formData.emergencyContactPhone} onChange={handleChange} className="bg-[#1f2937] p-2 rounded-md" />
           </div>
 
-          <input type="text" name="insuranceProvider" placeholder="Insurance provider" className="w-full bg-[#1f2937] border border-[#374151] rounded-md px-4 py-2 text-white placeholder-gray-400" value={formData.insuranceProvider} onChange={handleChange} />
+          <input type="text" name="insuranceProvider" placeholder="Insurance provider" value={formData.insuranceProvider} onChange={handleChange} className="w-full bg-[#1f2937] p-2 rounded-md" />
+          <input type="text" name="insurancePolicyNumber" placeholder="Insurance policy number" value={formData.insurancePolicyNumber} onChange={handleChange} className="w-full bg-[#1f2937] p-2 rounded-md" />
+          <input type="text" name="allergies" placeholder="Allergies" value={formData.allergies} onChange={handleChange} className="w-full bg-[#1f2937] p-2 rounded-md" />
+          <input type="text" name="medications" placeholder="Medications" value={formData.medications} onChange={handleChange} className="w-full bg-[#1f2937] p-2 rounded-md" />
 
-          <input type="text" name="insurancePolicyNumber" placeholder="Insurance policy number" className="w-full bg-[#1f2937] border border-[#374151] rounded-md px-4 py-2 text-white placeholder-gray-400" value={formData.insurancePolicyNumber} onChange={handleChange} />
-
-          <input type="text" name="allergies" placeholder="Allergies" className="w-full bg-[#1f2937] border border-[#374151] rounded-md px-4 py-2 text-white placeholder-gray-400" value={formData.allergies} onChange={handleChange} />
-
-          <input type="text" name="medications" placeholder="Medications" className="w-full bg-[#1f2937] border border-[#374151] rounded-md px-4 py-2 text-white placeholder-gray-400" value={formData.medications} onChange={handleChange} />
-
-          <select name="bloodGroup" className="w-full bg-[#1f2937] border border-[#374151] rounded-md px-4 py-2 text-white" value={formData.bloodGroup} onChange={handleChange}>
+          <select name="bloodGroup" value={formData.bloodGroup} onChange={handleChange} className="w-full bg-[#1f2937] p-2 rounded-md">
             <option value="">Select blood group</option>
             <option value="A+">A+</option>
             <option value="B+">B+</option>
@@ -168,18 +129,18 @@ export default function RegisterPage() {
             <option value="O-">O-</option>
           </select>
 
-          <input type="text" name="country" placeholder="Country" className="w-full bg-[#1f2937] border border-[#374151] rounded-md px-4 py-2 text-white placeholder-gray-400" value={formData.country} onChange={handleChange} />
+          <input type="text" name="country" placeholder="Country" value={formData.country} onChange={handleChange} className="w-full bg-[#1f2937] p-2 rounded-md" />
 
-          <button type="submit" className="mt-6 w-full bg-blue-500 hover:bg-blue-600 text-white font-medium py-2 px-4 rounded-md transition">
-            {isSubmitting ? 'Submitting...' : 'Submit and continue'}
+          <button type="submit" disabled={isSubmitting} className="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-md">
+            {isSubmitting ? 'Submitting...' : 'Register'}
           </button>
 
-          {message && <p className="text-center mt-2 text-sm text-yellow-400">{message}</p>}
+          {message && <p className="text-sm text-center mt-2">{message}</p>}
         </form>
       </div>
 
-      {/* Right Image */}
-      <div className="hidden md:flex justify-center items-center w-1/3 lg:w-1/2 h-screen mt-36">
+      {/* Right Side - Image */}
+     <div className="hidden md:flex justify-center items-center w-1/3 lg:w-1/2 h-screen mt-36">
         <div className="relative w-[300px] md:w-[400px]">
           <div className="rounded-[60%_40%_30%_70%_/_60%_30%_70%_40%] overflow-hidden shadow-xl">
             <img src="/images/patreg.png" alt="Illustration" className="w-full h-auto object-cover" />

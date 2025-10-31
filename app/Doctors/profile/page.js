@@ -11,13 +11,10 @@ export default function DoctorProfilePage() {
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const doctorData = JSON.parse(localStorage.getItem('doctor'));
-      console.log("Loaded doctor data from localStorage:", doctorData);
-
       if (doctorData && doctorData.id) {
         fetch(`/api/doctor/profile?id=${doctorData.id}`)
           .then(res => res.json())
           .then(data => {
-            console.log("Fetched doctor data:", data);
             setFormData(data);
             if (data.profileImage) {
               setProfileImage(`/Docimage/${data.profileImage}`);
@@ -35,6 +32,7 @@ export default function DoctorProfilePage() {
   const handleEditToggle = async () => {
     if (isEditing) {
       const doctorData = JSON.parse(localStorage.getItem('doctor'));
+
       const res = await fetch('/api/doctor/profile', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
@@ -43,10 +41,7 @@ export default function DoctorProfilePage() {
 
       const result = await res.json();
       setMessage(result.message);
-
-      setTimeout(() => {
-        setMessage('');
-      }, 4000);
+      setTimeout(() => setMessage(''), 4000);
     }
     setIsEditing(!isEditing);
   };
@@ -57,9 +52,21 @@ export default function DoctorProfilePage() {
 
   return (
     <main className="min-h-screen bg-[#111827] text-white p-6">
-      <div className="flex justify-between items-center mb-8">
-        <h1 className="text-3xl font-bold text-blue-500">C<span className="text-white">urezy</span></h1>
-      </div>
+      <div className="flex justify-between items-center mb-8 relative">
+  {/* Back Button on the left */}
+  <button
+    className="absolute left-0 bg-blue-500 hover:bg-gray-600 text-white px-4 py-2 rounded transition"
+    onClick={() => window.history.back()}
+  >
+    Back
+  </button>
+
+  {/* Curezy logo centered */}
+  <h1 className="text-3xl font-bold text-center w-full text-blue-500">
+    C<span className="text-white">urezy</span>
+  </h1>
+</div>
+
 
       <div className="max-w-4xl mx-auto bg-gray-800 rounded-xl p-8 shadow-lg">
         <div className="flex items-center gap-6 mb-8">

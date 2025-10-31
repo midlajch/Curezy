@@ -35,7 +35,7 @@ export async function GET(req) {
       WHERE a.doctor_id = ?
       AND appointment_date < NOW()
       ORDER BY appointment_date DESC;
-    `;
+    `;  
     const pastAppointments = await query(pastAppointmentsQuery, [doctorId]);
 
     return NextResponse.json({ upcomingAppointments, pastAppointments });
@@ -47,14 +47,14 @@ export async function GET(req) {
 
 // PUT: Update Appointment Status
 export async function PUT(req) {
-  try {
+  try { 
     const body = await req.json();
     const { appointmentId, status } = body;
 
     if (!appointmentId || !status) {
       return NextResponse.json({ error: 'Appointment ID and status are required' }, { status: 400 });
     }
-
+    console.log(status, appointmentId);
     const updateQuery = `UPDATE appointments SET status = ? WHERE id = ?`;
     await query(updateQuery, [status.toLowerCase(), appointmentId]);
 

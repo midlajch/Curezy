@@ -34,10 +34,20 @@ export default function LoginPage() {
 
   return (
     <main className="min-h-screen flex">
+       <button
+    className="absolute left-0 bg-blue-500 hover:bg-gray-600 text-white px-4 py-2 rounded transition"
+    onClick={() => window.history.back()}
+  >
+    Back
+  </button>
       {/* Left Side - Form */}
       <div className="w-full md:w-1/2 flex items-center justify-center bg-[#111827] px-6">
         <div className="max-w-md w-full space-y-8">
-          <h1 className="text-3xl font-bold text-blue-400 mb-8">Curezy</h1>
+          <h1 className="text-3xl font-bold mb-8">
+  <span className="text-blue-400">C</span>
+  <span className="text-white">urezy</span>
+</h1>
+
           <div>
             <h2 className="text-2xl font-semibold text-white">Hi there, Doctor</h2>
             <p className="text-sm text-gray-400 mt-1">Log in to view your dashboard.</p>

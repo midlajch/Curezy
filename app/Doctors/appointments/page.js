@@ -73,6 +73,7 @@ export default function Appointments() {
         });
 
         const data = await response.json();
+        console.log('-->', data.upcomingAppointments);
 
         if (!data.error) {
           setUpcomingAppointments(data.upcomingAppointments);
@@ -114,6 +115,8 @@ export default function Appointments() {
                 <tbody>
                   {upcomingAppointments.map((appointment) => {
                     const { date, time } = formatDateTime(appointment.date);
+                    console.log('Here', appointment);
+
 
                     return (
                       <tr key={appointment.id} className="border-b border-gray-700 hover:bg-slate-700">

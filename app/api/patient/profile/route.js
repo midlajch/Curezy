@@ -7,7 +7,7 @@ const dbConfig = {
   password: 'Muhammed.7',
   database: 'curezy',
 };
-
+ 
 export async function GET(req) {
   const { searchParams } = new URL(req.url);
   const id = searchParams.get('patient_id'); // 👈 updated here

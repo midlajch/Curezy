@@ -1,25 +1,40 @@
 'use client';
-import { useState } from 'react';
-import Sidebar from '../../../components/sidebar'; // Sidebar import
-
-const feedbacks = [
-  { id: 1, patient: 'John Doe', message: 'Great experience, the doctor was very helpful!', date: '2025-04-28' },
-  { id: 2, patient: 'Jane Smith', message: 'The waiting time was a bit long, but the doctor was good.', date: '2025-04-27' },
-  { id: 3, patient: 'Robert Brown', message: 'Very professional and informative, would recommend.', date: '2025-04-25' },
-  { id: 4, patient: 'Emily White', message: 'The consultation was average. Could improve the communication.', date: '2025-04-22' }
-];
+import { useState, useEffect } from 'react';
+import Sidebar from '../../../Components/sidebar';
 
 export default function Feedbacks() {
   const [searchTerm, setSearchTerm] = useState('');
-  const [filteredFeedbacks, setFilteredFeedbacks] = useState(feedbacks);
+  const [feedbacks, setFeedbacks] = useState([]);
+  const [filteredFeedbacks, setFilteredFeedbacks] = useState([]);
 
-  // Handle Search
+  useEffect(() => {
+    const fetchFeedbacks = async () => {
+      try {
+        const doctor = JSON.parse(localStorage.getItem("doctor"));
+        if (!doctor || !doctor.email) {
+          console.error("Doctor not found in localStorage");
+          return;
+        }
+
+        const res = await fetch(`/api/doctor/fetchfeedback?email=${doctor.email}`);
+        if (!res.ok) throw new Error('Failed to fetch feedback');
+        const data = await res.json();
+        setFeedbacks(data);
+        setFilteredFeedbacks(data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchFeedbacks();
+  }, []);
+
   const handleSearch = (e) => {
     const value = e.target.value;
     setSearchTerm(value);
 
     if (value === '') {
-      setFilteredFeedbacks(feedbacks); // If search is empty, show all feedback
+      setFilteredFeedbacks(feedbacks);
     } else {
       setFilteredFeedbacks(
         feedbacks.filter(
@@ -37,7 +52,6 @@ export default function Feedbacks() {
       <div className="flex-1 flex flex-col p-6">
         <h1 className="text-2xl font-bold mb-6">Feedbacks</h1>
 
-        {/* Search Bar */}
         <div className="mb-6">
           <input
             type="text"
@@ -48,7 +62,6 @@ export default function Feedbacks() {
           />
         </div>
 
-        {/* Feedbacks Table */}
         <div className="bg-slate-800 rounded-xl shadow p-6">
           <table className="w-full table-auto text-sm text-left">
             <thead>
@@ -66,6 +79,13 @@ export default function Feedbacks() {
                   <td className="py-3 px-4">{feedback.date}</td>
                 </tr>
               ))}
+              {filteredFeedbacks.length === 0 && (
+                <tr>
+                  <td colSpan={3} className="py-3 px-4 text-center text-gray-400">
+                    No feedbacks found.
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>

@@ -5,21 +5,20 @@ import Image from 'next/image';
 
 const AboutPage = () => {
   return (
-    <Layout>
-      <section className="py-7 text-white"> {/* Reduced top padding to py-8 */}
+    <section className="py-7 text-white bg-[#0C0A1F]"> 
+      <Layout>
         <h1 className="text-2xl font-semibold mb-10">ABOUT US</h1>
 
         <div className="flex flex-col md:flex-row items-center gap-12 mb-20">
           <div className="md:w-1/2">
-            <img
-              src="/images/about_image.png"
-              alt="Doctors Collaboration"
-              width={500}
-              height={350}
-              className="rounded-md shadow-md"
-              objectFit="cover"
-            />
-          </div>
+  <Image
+    src="/images/about_image.png"
+    alt="Doctors Collaboration"
+    width={500}
+    height={350}
+    className="rounded-md shadow-md object-cover"
+  />
+</div>
           <div className="md:w-1/2">
             <h2 className="text-xl font-semibold mb-6"><span className="text-white">Welcome To Curezy,</span> Your Trusted Partner</h2>
             <p className="mb-6 text-white">
@@ -69,10 +68,9 @@ const AboutPage = () => {
         <div className="mb-20">
           {/* Space above footer */}
         </div>
-
-        <Footer />
-      </section>
-    </Layout>
+      </Layout>
+      <Footer />
+    </section>
   );
 };
 

@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import mysql from 'mysql2/promise';
 import bcrypt from 'bcrypt';
+import { writeFile } from 'fs/promises';
+import path from 'path';
 
 const dbConfig = {
   host: process.env.MYSQL_HOST,
@@ -47,7 +49,6 @@ export async function POST(req) {
 
     const connection = await connectToDatabase();
 
-    // Check if the email already exists
     const [existing] = await connection.execute(
       'SELECT email FROM patient WHERE email = ?',
       [email]
@@ -59,7 +60,29 @@ export async function POST(req) {
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    // Insert patient record
+    let profileImageFileName = '';
+
+    if (profileImage) {
+      const matches = profileImage.match(/^data:(.+);base64,(.+)$/);
+      if (!matches) {
+        return NextResponse.json({ error: 'Invalid image format.' }, { status: 400 });
+      }
+
+      const ext = matches[1].split('/')[1];
+      const data = matches[2];
+      const buffer = Buffer.from(data, 'base64');
+
+      profileImageFileName = `profile_${email.replace(/[@.]/g, '_')}.${ext}`;
+      const filePath = path.join(process.cwd(), 'public', 'PatImage', profileImageFileName);
+
+      try {
+        await writeFile(filePath, buffer);
+      } catch (err) {
+        console.error('Error saving profile image:', err);
+        return NextResponse.json({ error: 'Failed to save profile image.' }, { status: 500 });
+      }
+    }
+
     await connection.execute(
       `INSERT INTO patient 
       (fullName, email, phone, password, age, gender, emergencyContactName, emergencyContactPhone, insuranceProvider, insurancePolicyNumber, allergies, medications, bloodGroup, country, profileImage) 
@@ -79,7 +102,7 @@ export async function POST(req) {
         medications || '',
         bloodGroup,
         country,
-        profileImage || '', // Store base64 image string (optional)
+        profileImageFileName,
       ]
     );
 

@@ -10,11 +10,11 @@ export async function GET(req) {
   
       const query = `
         SELECT 
-          a.id, a.appointment_date, a.status, 
+          a.id, a.appointment_date, a.status, a.doctor_id,
           d.fullName AS doctor_name, d.specialization, d.address, d.email AS doctor_email, d.profileImage as profile_image
         FROM appointments a
         JOIN doctor d ON a.doctor_id = d.id
-        WHERE a.patient_id = ?`;
+        WHERE a.patient_id = ?`; 
   
         const [rows] = await conn.execute(query, [patientId]);
         return NextResponse.json({ pastAppointments: rows });
